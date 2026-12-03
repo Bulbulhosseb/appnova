@@ -1,113 +1,97 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="bn">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#080d18">
-<title>APPNOVA - App Download Center</title>
+<title>APPNOVA - One Platform. Unlimited Apps.</title>
 <style>
 *{box-sizing:border-box}
 body{
  margin:0;
+ font-family:Arial,sans-serif;
  background:#080d18;
  color:#fff;
- font-family:Arial,sans-serif;
 }
 header{
- padding:22px 18px;
- background:#101a2b;
- border-bottom:1px solid #263750;
+ padding:25px 18px;
+ text-align:center;
+ background:linear-gradient(135deg,#101a35,#182b52);
+ border-bottom:1px solid #263858;
 }
 .logo{
- font-size:29px;
- font-weight:bold;
- color:#58b9ff;
- letter-spacing:2px;
+ font-size:35px;
+ font-weight:900;
+ letter-spacing:3px;
+ color:#65b5ff;
 }
-header p{color:#9aabc2;margin:7px 0 0}
-main{
+header p{color:#b9c9df}
+.container{
  max-width:850px;
- margin:25px auto;
- padding:15px;
+ margin:auto;
+ padding:22px 16px;
 }
-.hero{
- padding:30px 22px;
- border-radius:18px;
- background:linear-gradient(135deg,#173c65,#111d30);
-}
-.hero h1{font-size:32px;margin:0 0 12px}
-.hero p{color:#c0d0e3;line-height:1.6}
 .search{
  width:100%;
  padding:15px;
- margin:22px 0;
- border:1px solid #354963;
  border-radius:12px;
- background:#111d30;
+ border:1px solid #304363;
+ background:#121d30;
  color:white;
  font-size:16px;
+ margin-bottom:22px;
 }
-h2.section{font-size:21px}
-.card{
- background:#111d30;
- border:1px solid #293b54;
- border-radius:16px;
- padding:18px;
- margin-bottom:15px;
-}
+h2{font-size:21px}
 .app{
+ background:#111d30;
+ border:1px solid #263b5c;
+ border-radius:18px;
+ padding:20px;
+ margin-bottom:18px;
+}
+.app-top{
  display:flex;
  align-items:center;
- gap:14px;
+ gap:15px;
 }
-.appicon{
- width:58px;
- height:58px;
- border-radius:15px;
- background:#1d4268;
+.app-icon{
+ width:65px;
+ height:65px;
+ border-radius:16px;
+ background:#20385e;
  display:grid;
  place-items:center;
- font-size:29px;
- flex-shrink:0;
+ font-size:35px;
 }
-.details{flex:1;min-width:0}
-.details h2{font-size:18px;margin:0 0 7px}
-.details p{color:#9aabc2;font-size:13px;margin:4px 0}
+.app h3{margin:0 0 7px}
+.app p{color:#b7c6da;line-height:1.5}
+.version{
+ color:#70baff;
+ font-size:13px;
+}
 .download{
- background:#1689e8;
- color:white;
- border:0;
- padding:12px 15px;
- border-radius:10px;
- font-weight:bold;
- cursor:pointer;
-}
-.download:hover{background:#0875d0}
-.empty{
- color:#9aabc2;
+ display:block;
  text-align:center;
- padding:25px;
+ text-decoration:none;
+ background:linear-gradient(90deg,#1479ef,#27a4ff);
+ color:white;
+ padding:14px;
+ border-radius:11px;
+ font-weight:bold;
+ margin-top:18px;
 }
-.info{
- background:#111d30;
- border-radius:14px;
- padding:18px;
- margin-top:25px;
- color:#b5c4d8;
- line-height:1.7;
-}
+.download:active{opacity:.8}
 footer{
  text-align:center;
- padding:30px 12px;
- color:#8293aa;
- font-size:13px;
+ padding:32px 15px;
+ margin-top:35px;
+ background:#101a2b;
+ border-top:1px solid #263858;
+ color:#bdcce0;
  line-height:1.8;
 }
-@media(max-width:450px){
- .app{flex-wrap:wrap}
- .download{width:100%}
- .hero h1{font-size:27px}
-}
+footer h3{color:#65b5ff}
+.empty{text-align:center;color:#9eacc0;display:none}
 </style>
 </head>
 <body>
@@ -115,103 +99,94 @@ footer{
 <header>
  <div class="logo">APPNOVA</div>
  <p>One Platform. Unlimited Apps.</p>
+ <small>Discover • Explore • Download</small>
 </header>
 
-<main>
+<main class="container">
+ <h2>Explore Apps</h2>
 
- <section class="hero">
-  <h1>Discover Your Next App.</h1>
-  <p>Explore useful applications and download your favourite apps from APPNOVA.</p>
- </section>
+ <input class="search" id="search"
+ type="search" placeholder="Search your favourite app...">
 
- <input
-  class="search"
-  id="search"
-  type="search"
-  placeholder="Search applications..."
-  oninput="showApps()"
- >
-
- <h2 class="section">Available Apps</h2>
- <div id="apps"></div>
-
- <section class="info">
-  <h3>Welcome to APPNOVA</h3>
-  <p>Discover applications in one place. New apps and updates will be added here.</p>
- </section>
-
+ <div id="appList"></div>
+ <p class="empty" id="empty">No apps found.</p>
 </main>
 
 <footer>
- <strong>APPNOVA</strong><br>
- One Platform. Unlimited Apps.<br>
- © 2026 APPNOVA
+ <h3>APPNOVA</h3>
+ <p>One Platform. Unlimited Apps.</p>
+ <p><strong>Founder & CEO</strong></p>
+ <h3>Bulbul Ahmed</h3>
+ <p>Gazipur, Dhaka, Bangladesh</p>
+ <p>© 2026 APPNOVA. All Rights Reserved.</p>
 </footer>
 
 <script>
 const apps = [
  {
   name:"My AI School",
-  description:"Your AI Education Assistant",
+  description:"Your AI Education Assistant. Learn smarter with AI.",
   version:"1.0",
   icon:"🎓",
-  file:"my-ai-school.apk"
+  file:"https://github.com/Bulbulhosseb/appnova/releases/download/v1.0/AI.School.apk"
  }
 ];
 
+const appList=document.getElementById("appList");
+const search=document.getElementById("search");
+const empty=document.getElementById("empty");
+
 function showApps(){
- const search=document
-  .getElementById("search")
-  .value.toLowerCase();
+ const query=search.value.toLowerCase();
 
- const list=document.getElementById("apps");
-
- const filtered=apps.filter(app =>
-  app.name.toLowerCase().includes(search) ||
-  app.description.toLowerCase().includes(search)
+ const filtered=apps.filter(app=>
+  app.name.toLowerCase().includes(query) ||
+  app.description.toLowerCase().includes(query)
  );
 
- if(filtered.length===0){
-  list.innerHTML='<div class="empty">No applications found.</div>';
-  return;
- }
+ appList.innerHTML="";
 
- list.innerHTML=filtered.map(app=>`
-  <div class="card">
-   <div class="app">
-    <div class="appicon">${app.icon}</div>
-    <div class="details">
-     <h2>${app.name}</h2>
-     <p>${app.description}</p>
-     <p>Version ${app.version}</p>
-    </div>
-    <button class="download"
-      onclick="downloadApp('${app.file}')">
-      Download APK
-    </button>
-   </div>
-  </div>
- `).join("");
+ filtered.forEach(app=>{
+  const card=document.createElement("div");
+  card.className="app";
+
+  const top=document.createElement("div");
+  top.className="app-top";
+
+  const icon=document.createElement("div");
+  icon.className="app-icon";
+  icon.textContent=app.icon;
+
+  const info=document.createElement("div");
+  const name=document.createElement("h3");
+  name.textContent=app.name;
+
+  const version=document.createElement("span");
+  version.className="version";
+  version.textContent="Version "+app.version;
+
+  info.append(name,version);
+  top.append(icon,info);
+
+  const description=document.createElement("p");
+  description.textContent=app.description;
+
+  const link=document.createElement("a");
+  link.className="download";
+  link.href=app.file;
+  link.textContent="⬇ Download APK";
+  link.setAttribute("download","AI.School.apk");
+
+  card.append(top,description,link);
+  appList.appendChild(card);
+ });
+
+ empty.style.display=filtered.length?"none":"block";
 }
 
-function downloadApp(file){
- const link=document.createElement("a");
- link.href=file;
- link.download=file;
- document.body.appendChild(link);
- link.click();
- link.remove();
-}
-
+search.addEventListener("input",showApps);
 showApps();
 </script>
-<footer style="text-align:center;padding:30px 15px;background:#101a2b;color:#fff;margin-top:40px;">
-  <h3>APPNOVA</h3>
-  <p>One Platform. Unlimited Apps.</p>
-  <p><strong>Founder & CEO</strong></p>
-  <h3>Bulbul Ahmed</h3>
-  <p>Gazipur, Dhaka, Bangladesh</p>
-  <p>© 2026 APPNOVA. All Rights Reserved.</p>
-</footer>
+
 </body>
 </html>
