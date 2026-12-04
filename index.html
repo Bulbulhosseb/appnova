@@ -127,10 +127,10 @@ footer h3{color:#65b5ff}
 const apps = [
  {
   name:"MY AI SCHOOL",
-  description:"Your AI Education Assistant. Learn smarter with AI. Ask questions, learn new things and get help with your studies.",
-  version:"1.0.1",
+  description:"Your AI Education Assistant. Learn smarter with AI. Ask questions, get explanations and improve your learning experience.",
+  version:"1.0.2",
   icon:"🎓",
-  file:"https://github.com/Bulbulhosseb/appnova/releases/download/v1.0.1%E0%A5%A4/AI-SCHOOL.apk"
+  file:"https://github.com/Bulbulhosseb/appnova/releases/download/v1.0.2/Ai.School.apk"
  }
 ];
 
@@ -177,6 +177,8 @@ function showApps(){
   link.className="download";
   link.href=app.file;
   link.textContent="⬇ Download APK";
+  link.target="_blank";
+  link.rel="noopener";
 
   card.append(top,description,link);
   appList.appendChild(card);
