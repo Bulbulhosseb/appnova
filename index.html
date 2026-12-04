@@ -3,192 +3,184 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080d18">
-<title>APPNOVA - One Platform. Unlimited Apps.</title>
+<meta name="theme-color" content="#10172a">
+<title>APPNOVA - App Store</title>
 
 <style>
 *{box-sizing:border-box}
 body{
  margin:0;
  font-family:Arial,sans-serif;
- background:#080d18;
+ background:#0b1120;
  color:#fff;
 }
 header{
- padding:25px 18px;
+ background:#111c35;
+ padding:22px 15px;
  text-align:center;
- background:linear-gradient(135deg,#101a35,#182b52);
- border-bottom:1px solid #263858;
+ border-bottom:1px solid #263657;
 }
-.logo{
- font-size:35px;
- font-weight:900;
- letter-spacing:3px;
- color:#65b5ff;
+header h1{
+ margin:0;
+ color:#65a5ff;
+ font-size:30px;
 }
-header p{color:#b9c9df}
+header p{
+ color:#aab7d0;
+ margin:8px 0 0;
+}
 .container{
- max-width:850px;
- margin:auto;
- padding:22px 16px;
+ max-width:700px;
+ margin:25px auto;
+ padding:15px;
 }
 .search{
  width:100%;
  padding:15px;
  border-radius:12px;
- border:1px solid #304363;
- background:#121d30;
+ border:1px solid #344463;
+ background:#17233d;
  color:white;
  font-size:16px;
+ outline:none;
  margin-bottom:22px;
 }
-h2{font-size:21px}
-.app{
- background:#111d30;
- border:1px solid #263b5c;
+.app-card{
+ background:#14213b;
+ border:1px solid #2a3c60;
  border-radius:18px;
  padding:20px;
- margin-bottom:18px;
-}
-.app-top{
  display:flex;
- align-items:center;
  gap:15px;
+ align-items:center;
 }
 .app-icon{
- width:65px;
- height:65px;
- border-radius:16px;
- background:#20385e;
- display:grid;
- place-items:center;
- font-size:35px;
+ width:75px;
+ height:75px;
+ border-radius:18px;
+ background:#263d68;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ font-size:38px;
+ flex-shrink:0;
 }
-.app h3{margin:0 0 7px}
-.app p{color:#b7c6da;line-height:1.5}
+.app-info{flex:1}
+.app-info h2{
+ margin:0 0 8px;
+ font-size:20px;
+}
+.app-info p{
+ color:#b5c1d7;
+ font-size:14px;
+ line-height:1.5;
+ margin:5px 0;
+}
 .version{
- color:#70baff;
+ color:#78aaff;
  font-size:13px;
 }
 .download{
- display:block;
- text-align:center;
- text-decoration:none;
- background:linear-gradient(90deg,#1479ef,#27a4ff);
+ display:inline-block;
+ background:#3478f6;
  color:white;
- padding:14px;
- border-radius:11px;
+ text-decoration:none;
+ padding:11px 20px;
+ border-radius:10px;
  font-weight:bold;
- margin-top:18px;
+ margin-top:10px;
 }
-.download:active{opacity:.8}
+.download:active{background:#245bc2}
+.empty{
+ display:none;
+ text-align:center;
+ color:#aab7d0;
+ padding:25px;
+}
 footer{
  text-align:center;
- padding:32px 15px;
- margin-top:35px;
- background:#101a2b;
- border-top:1px solid #263858;
- color:#bdcce0;
- line-height:1.8;
+ color:#8291aa;
+ padding:30px 15px;
+ font-size:13px;
 }
-footer h3{color:#65b5ff}
-.empty{text-align:center;color:#9eacc0;display:none}
 </style>
 </head>
 
 <body>
 
 <header>
- <div class="logo">APPNOVA</div>
- <p>One Platform. Unlimited Apps.</p>
- <small>Discover • Explore • Download</small>
+ <h1>APPNOVA</h1>
+ <p>Discover and Download Apps</p>
 </header>
 
-<main class="container">
- <h2>Explore Apps</h2>
+<div class="container">
 
- <input class="search" id="search"
- type="search" placeholder="Search your favourite app...">
+ <input
+  class="search"
+  type="text"
+  id="search"
+  placeholder="অ্যাপের নাম লিখে খুঁজুন..."
+ >
 
- <div id="appList"></div>
- <p class="empty" id="empty">No apps found.</p>
-</main>
+ <div id="appList">
+
+  <div class="app-card" data-name="my ai school">
+
+   <div class="app-icon">🎓</div>
+
+   <div class="app-info">
+    <h2>MY AI SCHOOL</h2>
+
+    <p>
+     Your AI Education Assistant.
+     AI-এর সাহায্যে প্রশ্ন করো, উত্তর জানো
+     এবং শেখার অভিজ্ঞতা উন্নত করো।
+    </p>
+
+    <div class="version">Version 1.0.3</div>
+
+    <a
+     class="download"
+     href="https://github.com/Bulbulhosseb/appnova/releases/download/v1.0.3/Ai.School.apk"
+     target="_blank"
+     rel="noopener"
+    >
+     Download APK
+    </a>
+
+   </div>
+  </div>
+
+ </div>
+
+ <div class="empty" id="empty">
+  কোনো অ্যাপ পাওয়া যায়নি।
+ </div>
+
+</div>
 
 <footer>
- <h3>APPNOVA</h3>
- <p>One Platform. Unlimited Apps.</p>
- <p><strong>Founder & CEO</strong></p>
- <h3>Bulbul Ahmed</h3>
- <p>Gazipur, Dhaka, Bangladesh</p>
- <p>© 2026 APPNOVA. All Rights Reserved.</p>
+ APPNOVA © 2026<br><br>
+ Founder: Bulbul Ahmed
 </footer>
 
 <script>
-const apps = [
- {
-  name:"MY AI SCHOOL",
-  description:"Your AI Education Assistant. Learn smarter with AI. Ask questions, get explanations and improve your learning experience.",
-  version:"1.0.2",
-  icon:"🎓",
-  file:"https://github.com/Bulbulhosseb/appnova/releases/download/v1.0.2/Ai.School.apk"
- }
-];
+const search = document.getElementById("search");
+const cards = document.querySelectorAll(".app-card");
+const empty = document.getElementById("empty");
 
-const appList=document.getElementById("appList");
-const search=document.getElementById("search");
-const empty=document.getElementById("empty");
+search.addEventListener("input", function(){
+ const value = this.value.toLowerCase();
+ let found = 0;
 
-function showApps(){
- const query=search.value.toLowerCase();
-
- const filtered=apps.filter(app=>
-  app.name.toLowerCase().includes(query) ||
-  app.description.toLowerCase().includes(query)
- );
-
- appList.innerHTML="";
-
- filtered.forEach(app=>{
-  const card=document.createElement("div");
-  card.className="app";
-
-  const top=document.createElement("div");
-  top.className="app-top";
-
-  const icon=document.createElement("div");
-  icon.className="app-icon";
-  icon.textContent=app.icon;
-
-  const info=document.createElement("div");
-  const name=document.createElement("h3");
-  name.textContent=app.name;
-
-  const version=document.createElement("span");
-  version.className="version";
-  version.textContent="Version "+app.version;
-
-  info.append(name,version);
-  top.append(icon,info);
-
-  const description=document.createElement("p");
-  description.textContent=app.description;
-
-  const link=document.createElement("a");
-  link.className="download";
-  link.href=app.file;
-  link.textContent="⬇ Download APK";
-  link.target="_blank";
-  link.rel="noopener";
-
-  card.append(top,description,link);
-  appList.appendChild(card);
+ cards.forEach(card => {
+  const match = card.dataset.name.includes(value);
+  card.style.display = match ? "flex" : "none";
+  if(match) found++;
  });
 
- empty.style.display=filtered.length?"none":"block";
-}
-
-search.addEventListener("input",showApps);
-showApps();
+ empty.style.display = found ? "none" : "block";
+});
 </script>
 
 </body>
