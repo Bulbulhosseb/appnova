@@ -7,33 +7,40 @@
 <title>APPNOVA - App Store</title>
 
 <style>
-*{box-sizing:border-box}
+*{box-sizing:border-box;margin:0;padding:0}
+
 body{
- margin:0;
  font-family:Arial,sans-serif;
  background:#0b1120;
  color:#fff;
+ min-height:100vh;
 }
+
 header{
  background:#111c35;
- padding:22px 15px;
+ padding:25px 15px;
  text-align:center;
  border-bottom:1px solid #263657;
 }
+
 header h1{
- margin:0;
  color:#65a5ff;
- font-size:30px;
+ font-size:32px;
+ letter-spacing:2px;
 }
+
 header p{
  color:#aab7d0;
- margin:8px 0 0;
+ margin-top:8px;
+ font-size:14px;
 }
+
 .container{
- max-width:700px;
+ max-width:750px;
  margin:25px auto;
  padding:15px;
 }
+
 .search{
  width:100%;
  padding:15px;
@@ -45,63 +52,101 @@ header p{
  outline:none;
  margin-bottom:22px;
 }
+
+.search:focus{
+ border-color:#438aff;
+}
+
+.section-title{
+ font-size:19px;
+ margin-bottom:15px;
+}
+
 .app-card{
  background:#14213b;
  border:1px solid #2a3c60;
  border-radius:18px;
  padding:20px;
  display:flex;
- gap:15px;
+ gap:16px;
  align-items:center;
+ transition:.2s;
 }
+
+.app-card:hover{
+ border-color:#438aff;
+}
+
 .app-icon{
- width:75px;
- height:75px;
+ width:78px;
+ height:78px;
  border-radius:18px;
  background:#263d68;
  display:flex;
  align-items:center;
  justify-content:center;
- font-size:38px;
+ font-size:40px;
  flex-shrink:0;
 }
-.app-info{flex:1}
-.app-info h2{
- margin:0 0 8px;
- font-size:20px;
+
+.app-info{
+ flex:1;
+ min-width:0;
 }
+
+.app-info h2{
+ font-size:21px;
+ margin-bottom:8px;
+}
+
 .app-info p{
  color:#b5c1d7;
  font-size:14px;
- line-height:1.5;
- margin:5px 0;
+ line-height:1.6;
+ margin-bottom:9px;
 }
+
 .version{
  color:#78aaff;
  font-size:13px;
+ margin-bottom:10px;
 }
+
 .download{
  display:inline-block;
  background:#3478f6;
  color:white;
  text-decoration:none;
- padding:11px 20px;
+ padding:12px 22px;
  border-radius:10px;
  font-weight:bold;
- margin-top:10px;
+ font-size:14px;
 }
-.download:active{background:#245bc2}
+
+.download:hover{
+ background:#245bc2;
+}
+
 .empty{
  display:none;
  text-align:center;
  color:#aab7d0;
- padding:25px;
+ padding:30px;
 }
+
 footer{
  text-align:center;
  color:#8291aa;
  padding:30px 15px;
  font-size:13px;
+ line-height:1.8;
+}
+
+@media(max-width:480px){
+ .app-card{padding:15px;gap:12px}
+ .app-icon{width:65px;height:65px;font-size:32px}
+ .app-info h2{font-size:18px}
+ .download{padding:10px 15px}
 }
 </style>
 </head>
@@ -113,14 +158,17 @@ footer{
  <p>Discover and Download Apps</p>
 </header>
 
-<div class="container">
+<main class="container">
 
  <input
   class="search"
-  type="text"
+  type="search"
   id="search"
   placeholder="অ্যাপের নাম লিখে খুঁজুন..."
+  autocomplete="off"
  >
+
+ <h3 class="section-title">Available Apps</h3>
 
  <div id="appList">
 
@@ -129,6 +177,7 @@ footer{
    <div class="app-icon">🎓</div>
 
    <div class="app-info">
+
     <h2>MY AI SCHOOL</h2>
 
     <p>
@@ -141,9 +190,7 @@ footer{
 
     <a
      class="download"
-     href="https://github.com/Bulbulhosseb/appnova/releases/download/v1.0.3/Ai.School.apk"
-     target="_blank"
-     rel="noopener"
+     href="https://github.com/Bulbulhosseb/appnova/releases/download/v1.0.3/MY-AI-SCHOOL.apk"
     >
      Download APK
     </a>
@@ -157,10 +204,11 @@ footer{
   কোনো অ্যাপ পাওয়া যায়নি।
  </div>
 
-</div>
+</main>
 
 <footer>
- APPNOVA © 2026<br><br>
+ APPNOVA © 2026<br>
+ All Rights Reserved<br>
  Founder: Bulbul Ahmed
 </footer>
 
@@ -170,16 +218,23 @@ const cards = document.querySelectorAll(".app-card");
 const empty = document.getElementById("empty");
 
 search.addEventListener("input", function(){
- const value = this.value.toLowerCase();
+
+ const value = this.value.toLowerCase().trim();
  let found = 0;
 
  cards.forEach(card => {
-  const match = card.dataset.name.includes(value);
+
+  const name = card.dataset.name;
+  const match = name.includes(value);
+
   card.style.display = match ? "flex" : "none";
+
   if(match) found++;
+
  });
 
  empty.style.display = found ? "none" : "block";
+
 });
 </script>
 
